@@ -1,0 +1,8 @@
+{
+  "endpoint_id": "replace-with-enrolled-endpoint-id",
+  "backend_url": "https://localhost:8443",
+  "token_file": "/etc/sentineledr/agent.token",
+  "queue_dir": "/var/lib/sentineledr/queue",
+  "queue_max_bytes": 67108864,
+  "batch_size": 100
+}

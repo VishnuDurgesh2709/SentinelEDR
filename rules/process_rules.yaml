@@ -1,0 +1,14 @@
+rules:
+  - id: EDR-001
+    name: Execution from temporary directory
+    description: A process executed from a temporary directory.
+    severity: medium
+    enabled: true
+    event_types: [PROCESS_START]
+    executable_prefixes: [/tmp, /var/tmp, /dev/shm]
+    mitre_techniques: [T1204]
+    false_positive: Administrators may intentionally run test or maintenance binaries from temporary paths.
+    example_alert:
+      title: Execution from temporary directory
+      severity: medium
+      evidence: [{event_id: example-event-id}]

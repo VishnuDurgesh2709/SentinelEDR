@@ -1,0 +1,13 @@
+.env
+*.db
+*.log
+agent/sentinel-agent
+__pycache__/
+node_modules/
+dist/
+.venv/
+deploy/docker/tls/
+dashboard/dist/
+*.tsbuildinfo
+.pytest_cache/
+.DS_Store

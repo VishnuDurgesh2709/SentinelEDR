@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+dashboard/node_modules
+dashboard/dist
+agent/sentinel-agent
+deploy/docker/tls
+**/__pycache__
+**/.pytest_cache
+**/*.pyc

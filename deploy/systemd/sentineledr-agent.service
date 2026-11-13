@@ -1,0 +1,26 @@
+[Unit]
+Description=SentinelEDR endpoint agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sentineledr
+Group=sentineledr
+SupplementaryGroups=shadow
+ExecStart=/usr/local/bin/sentinel-agent -config /etc/sentineledr/agent.json
+Environment=SSL_CERT_FILE=/etc/sentineledr/server.crt
+Restart=on-failure
+RestartSec=5s
+StateDirectory=sentineledr
+StateDirectoryMode=0700
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sentineledr
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+AmbientCapabilities=CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

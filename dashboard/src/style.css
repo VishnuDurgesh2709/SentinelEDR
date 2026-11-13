@@ -1,0 +1,498 @@
+@import "tailwindcss";
+:root {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #dce6f3;
+  background: #0c1420;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+aside {
+  width: 230px;
+  background: #101a29;
+  border-right: 1px solid #243246;
+  padding: 27px 17px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f2f7fe;
+  white-space: nowrap;
+}
+.brand:first-letter {
+  color: #36bff7;
+}
+.brand span {
+  color: #58c8f3;
+}
+.navLabel,
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  font-weight: 800;
+  color: #687e98;
+}
+.navLabel {
+  margin: 51px 13px 12px;
+}
+nav {
+  display: grid;
+  gap: 5px;
+}
+nav button,
+.sideBottom button {
+  color: #9aacc2;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 9px;
+  width: 100%;
+}
+nav button:hover,
+.sideBottom button:hover {
+  background: #19283b;
+  color: #fff;
+}
+nav button.active {
+  background: #153854;
+  color: #63cafa;
+  font-weight: 700;
+  border-left: 3px solid #39bdf6;
+}
+.sideBottom {
+  margin-top: auto;
+  border-top: 1px solid #243246;
+  padding-top: 19px;
+  color: #8aa2b9;
+  font-size: 12px;
+}
+.statusDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #40d5a5;
+  margin-right: 7px;
+}
+.sideBottom button {
+  font-size: 12px;
+  margin-top: 7px;
+}
+.content {
+  padding: 34px 42px 70px;
+  flex: 1;
+  min-width: 0;
+  max-width: 1800px;
+  margin: auto;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+h1 {
+  font-size: 31px;
+  line-height: 1.2;
+  margin: 4px 0;
+  color: #f3f8ff;
+  letter-spacing: -0.03em;
+}
+.headerStatus {
+  font-size: 11px;
+  color: #61d2b0;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  background: #15312e;
+  border: 1px solid #24574e;
+  padding: 9px 12px;
+  border-radius: 20px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 20px;
+}
+.cards article,
+.panel {
+  background: #142032;
+  border: 1px solid #25364c;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px #03091018;
+}
+.cards article {
+  padding: 22px 24px;
+  min-height: 130px;
+}
+.cards span {
+  display: block;
+  color: #8b9fb6;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+.cards strong {
+  display: block;
+  font-size: 37px;
+  color: #f6fbff;
+  margin-top: 13px;
+  line-height: 1;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+.panel {
+  padding: 22px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.panel h2 {
+  font-size: 17px;
+  color: #f0f5fc;
+  margin: 0;
+}
+.panel small,
+.toolbar small {
+  font-size: 12px;
+  color: #8599b2;
+}
+.chart {
+  height: 290px;
+}
+.empty {
+  color: #899bb0;
+  padding: 40px 10px;
+  text-align: center;
+}
+.alertRow {
+  border: 0;
+  background: transparent;
+  border-top: 1px solid #26384d;
+  color: #e1eaf6;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 15px 2px;
+}
+.alertRow:hover {
+  background: #1a2a40;
+}
+.alertRow small {
+  display: block;
+  margin-top: 4px;
+}
+.severity {
+  display: inline-block;
+  background: #6a421e;
+  color: #ffce81;
+  border: 1px solid #a56525;
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.tableWrap {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 680px;
+}
+th {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-align: left;
+  color: #7890aa;
+  font-weight: 800;
+  border-bottom: 1px solid #314158;
+  padding: 13px 12px;
+}
+td {
+  font-size: 13px;
+  color: #b4c3d4;
+  border-bottom: 1px solid #26374a;
+  padding: 15px 12px;
+  vertical-align: top;
+}
+td strong {
+  color: #e8f1fb;
+  font-weight: 600;
+  display: block;
+}
+td small {
+  display: block;
+  color: #7e91a8;
+  margin-top: 5px;
+  word-break: break-all;
+}
+tr.clickable {
+  cursor: pointer;
+}
+tr.clickable:hover {
+  background: #1c2e45;
+}
+.pill {
+  color: #8bdcfb;
+  background: #17364e;
+  border: 1px solid #285d7a;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.toolbar input,
+.login input {
+  background: #101b2b;
+  border: 1px solid #344961;
+  border-radius: 8px;
+  padding: 11px 13px;
+  color: #edf6ff;
+  outline: 0;
+  min-width: 270px;
+}
+.toolbar input:focus,
+.login input:focus {
+  border-color: #38bdf8;
+}
+.notice {
+  background: #18344b;
+  border: 1px solid #287195;
+  color: #9fdbf7;
+  padding: 15px 18px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.notice.error {
+  background: #432229;
+  border-color: #994951;
+  color: #ffb8bd;
+}
+.detail p {
+  color: #a7bad0;
+  font-size: 13px;
+}
+.detail h3 {
+  font-size: 13px;
+  margin-top: 24px;
+}
+.detail button {
+  background: #223850;
+  color: #e5f3ff;
+  border: 1px solid #3c536c;
+  border-radius: 6px;
+  padding: 7px 12px;
+}
+.evidence {
+  border-top: 1px solid #304057;
+  padding: 13px 0;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+.evidence code {
+  color: #7fbfdf;
+}
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 0%, #163653, #0c1420 55%);
+}
+.loginCard {
+  width: min(420px, 100%);
+  background: #142032;
+  border: 1px solid #2c4057;
+  border-radius: 16px;
+  padding: 35px;
+  box-shadow: 0 30px 90px #0005;
+}
+.loginCard h1 {
+  margin-top: 35px;
+  font-size: 27px;
+}
+.loginCard p {
+  color: #9aacc2;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.loginCard form {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+.loginCard label {
+  font-size: 12px;
+  color: #b6c8db;
+}
+.loginCard input {
+  min-width: 0;
+}
+.loginCard button {
+  border: 0;
+  background: #2cacf0;
+  color: #092032;
+  border-radius: 8px;
+  padding: 11px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 690px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    width: 100%;
+    padding: 16px;
+  }
+  .navLabel,
+  .sideBottom {
+    display: none;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+    margin-top: 16px;
+  }
+  nav button {
+    white-space: nowrap;
+    width: auto;
+  }
+  .content {
+    padding: 24px 15px;
+  }
+  .cards {
+    gap: 10px;
+  }
+  .cards article {
+    padding: 16px;
+    min-height: 105px;
+  }
+  .cards strong {
+    font-size: 29px;
+  }
+  .headerStatus {
+    display: none;
+  }
+  h1 {
+    font-size: 27px;
+  }
+}
+.ruleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid #2b3d53;
+  padding: 20px 2px;
+}
+.ruleRow h3 {
+  font-size: 15px;
+  color: #e9f3ff;
+  margin: 7px 0;
+}
+.ruleRow p {
+  font-size: 13px;
+  color: #9cadc0;
+  margin: 0 0 8px;
+}
+.ruleRow code {
+  color: #75b8d8;
+  font-size: 11px;
+}
+.toggle {
+  background: #273341;
+  color: #9aacbd;
+  border: 1px solid #405065;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.toggle.on {
+  background: #123b38;
+  color: #74dfc4;
+  border-color: #277c6d;
+}
+.investigationControls {
+  display: grid;
+  gap: 8px;
+  max-width: 480px;
+  margin: 22px 0;
+}
+.investigationControls label {
+  color: #afc3d8;
+  font-size: 12px;
+  font-weight: 600;
+}
+.investigationControls select,
+.investigationControls textarea {
+  background: #101b2b;
+  color: #eaf5ff;
+  border: 1px solid #344961;
+  border-radius: 7px;
+  padding: 10px;
+}
+.investigationControls textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+.investigationControls button {
+  justify-self: start;
+}
